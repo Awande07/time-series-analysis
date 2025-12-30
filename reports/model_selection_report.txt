@@ -1,0 +1,60 @@
+
+======================================================================
+TIME SERIES ANALYSIS - MODEL SELECTION REPORT
+======================================================================
+Generated: 2025-12-30 04:46:05
+Dataset: Airline Passengers (1949-1960)
+
+1. MODEL SELECTION SUMMARY
+----------------------------------------
+• Total Models Tested: 2
+• Successful Models: 2
+• Best Model: SARIMA(0,1,1)(0,1,1,12)
+• Selection Criterion: AIC (Akaike Information Criterion)
+
+2. BEST MODEL PERFORMANCE
+----------------------------------------
+• Model: SARIMA(0,1,1)(0,1,1,12)
+• Parameters: (0, 1, 1)
+• Seasonal Parameters: (0, 1, 1, 12)
+• AIC: -323.7
+• BIC: -316.3
+• RMSE: 0.0354 (log scale)
+• MAE: 0.0290 (log scale)
+• MAPE: 0.48%
+
+3. MODEL COMPARISON
+----------------------------------------
+                  Model         AIC         BIC     RMSE      MAE  MAPE
+SARIMA(0,1,1)(0,1,1,12) -323.749175 -316.317164 0.035361 0.029039 0.48%
+SARIMA(1,1,1)(1,1,1,12) -315.088328 -302.701644 0.048596 0.041514 0.68%
+
+4. RESIDUALS ANALYSIS
+----------------------------------------
+• Residual Mean: 0.014658
+• Residual Std: 0.534320
+• Residual Range: [-3.171418, 4.718499]
+
+5. VISUALIZATIONS CREATED
+----------------------------------------
+• reports/images/08_model_performance.png - Forecast vs Actual
+• reports/images/09_residuals_analysis.png - Residuals diagnostics
+
+6. FILES SAVED
+----------------------------------------
+• data/model_comparison.csv - Model comparison results
+• data/best_model_forecast.csv - Forecast data
+• data/best_model_summary.txt - Model summary
+
+7. RECOMMENDATIONS
+----------------------------------------
+1. Use SARIMA(0,1,1)(0,1,1,12) for future forecasting
+2. Model shows good residual properties
+3. Consider retraining with more data if available
+4. Monitor forecast accuracy over time
+
+8. NEXT STEPS
+----------------------------------------
+1. Run 05_forecasting.py for future predictions
+2. Consider additional model validation
+3. Review model assumptions and limitations

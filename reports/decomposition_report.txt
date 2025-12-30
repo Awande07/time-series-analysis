@@ -1,0 +1,80 @@
+
+======================================================================
+TIME SERIES ANALYSIS - DECOMPOSITION REPORT
+======================================================================
+Generated: 2025-12-30 04:07:55
+Dataset: Airline Passengers (1949-1960)
+
+1. DECOMPOSITION SUMMARY
+----------------------------------------
+• Time Period: 1949-01-01 to 1960-12-01
+• Total Observations: 144
+• Seasonal Period: 12 months
+• Recommended Model: MULTIPLICATIVE
+
+2. MODEL COMPARISON
+----------------------------------------
+• Additive Model Variance: 374.056286
+• Multiplicative Model Variance: 0.001115
+• Variance Ratio: 335541.20x in favor of multiplicative
+• Best Fit: MULTIPLICATIVE model (lower residual variance)
+
+3. TREND ANALYSIS
+----------------------------------------
+• Trend Type: Clear upward trajectory
+• Trend Growth Rate: Approximately 274.7% over period
+• Trend Consistency: Steady growth throughout
+
+4. SEASONALITY ANALYSIS
+----------------------------------------
+• Seasonal Pattern: Strong 12-month cycle
+• Peak Month (Multiplicative): Jul
+• Trough Month (Multiplicative): Nov
+• Seasonal Amplitude: 117.42 (additive) / 0.43 (multiplicative)
+
+Monthly Effects:
+Month  Additive_Effect  Multiplicative_Effect
+  Jan           -24.75                   0.91
+  Feb           -36.19                   0.88
+  Mar            -2.24                   1.01
+  Apr            -8.04                   0.98
+  May            -4.51                   0.98
+  Jun            35.40                   1.11
+  Jul            63.83                   1.23
+  Aug            62.82                   1.22
+  Sep            16.52                   1.06
+  Oct           -20.64                   0.92
+  Nov           -53.59                   0.80
+  Dec           -28.62                   0.90
+
+5. RESIDUAL ANALYSIS
+----------------------------------------
+• Additive Model Residuals:
+  - Stationary: Yes
+  - Mean: -0.7513
+  - Std: 19.3405
+  - Range: [-43.97, 61.05]
+
+• Multiplicative Model Residuals:
+  - Stationary: Yes
+  - Mean: 0.9982
+  - Std: 0.0334
+  - Range: [0.89, 1.09]
+
+6. VISUALIZATIONS CREATED
+----------------------------------------
+• reports/images/06_decomposition.png - Comprehensive decomposition analysis
+• reports/images/07_multiplicative_decomposition.png - Multiplicative model details
+
+7. FILES SAVED
+----------------------------------------
+• data/decomposition_results.csv - Full decomposition results
+• data/seasonal_pattern.csv - Monthly seasonal patterns
+
+8. RECOMMENDATIONS FOR MODELING
+----------------------------------------
+1. Use MULTIPLICATIVE models (SARIMA with multiplicative seasonality)
+2. Residuals are stationary - suitable for ARIMA modeling
+3. Include seasonal component (d=1, D=1 for seasonal differencing)
+4. Consider both trend and seasonality in forecasting
+5. Use monthly seasonal pattern for seasonal adjustments

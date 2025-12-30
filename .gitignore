@@ -27,3 +27,29 @@ Desktop.ini
 # Output and Reports
 reports/images/
 *.log
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large data files (add if you have any)
+# data/large_file.csv

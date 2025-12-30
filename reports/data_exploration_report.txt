@@ -1,0 +1,52 @@
+
+======================================================================
+TIME SERIES ANALYSIS - DATA EXPLORATION REPORT
+======================================================================
+Generated: 2025-12-30 02:58:34
+Dataset: Airline Passengers (1949-1960)
+
+1. DATASET OVERVIEW
+----------------------------------------
+Rows: 144
+Columns: 4
+Time Column: Month
+Value Column: Passengers
+
+2. TIME RANGE
+----------------------------------------
+Start: 1949-01-01
+End: 1960-12-01
+Duration: 4352 days
+Periods: 144
+
+3. DATA QUALITY
+----------------------------------------
+Missing Values: 0
+Gaps in Time Series: 0
+
+4. STATISTICAL SUMMARY
+----------------------------------------
+Minimum: 104
+Maximum: 622
+Mean: 280
+Standard Deviation: 120
+Median: 266
+
+5. TIME SERIES CHARACTERISTICS
+----------------------------------------
+Trend: Increasing
+Seasonality: Present (check autocorrelation at lag 12)
+Stationarity: Non-stationary (p > 0.05)
+
+6. VISUALIZATIONS CREATED
+----------------------------------------
+• reports/images/01_time_series_basic.png - Overall trend
+• reports/images/02_seasonal_patterns.png - Seasonal patterns
+
+7. RECOMMENDATIONS FOR NEXT STEPS
+----------------------------------------
+1. Check for outliers and anomalies
+2. Apply transformations if variance is non-constant
+3. Consider differencing for stationarity
+4. Analyze seasonality more formally
+5. Split data into train/test sets for modeling

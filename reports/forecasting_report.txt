@@ -1,0 +1,77 @@
+
+================================================================================
+AIRLINE PASSENGERS - 2-YEAR FORECASTING REPORT
+================================================================================
+Generated: 2025-12-30 04:36:45
+Model: SARIMA(0,1,1)(0,1,1,12) - "Airline Model"
+Forecast Period: 24 months (1961-01-01 to 1962-12-01)
+
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+• Expected average passengers: 547 (thousands)
+• Forecast uncertainty: ±16.8%
+• Total 2-year growth: 16.6%
+• Monthly growth rate: 0.6%
+
+2. KEY FORECAST POINTS
+--------------------------------------------------------------------------------
+• Peak forecast: 739 passengers in July 1962
+• Trough forecast: 426 passengers in February 1961
+• Starting forecast: 451 passengers in January 1961
+• Ending forecast: 526 passengers in December 1962
+
+3. SEASONAL PATTERN ANALYSIS
+--------------------------------------------------------------------------------
+• Seasonal amplitude: 245 passengers
+• Typical peak: Summer months (June-August)
+• Typical trough: Winter months (November-February)
+• Seasonal variation: Approximately 44.8% of average
+
+4. UNCERTAINTY ASSESSMENT
+--------------------------------------------------------------------------------
+• Average 95% confidence interval: ±94 passengers
+• Uncertainty increases over time (standard for time series forecasts)
+• Highest uncertainty in: August 1962
+
+5. MONTHLY FORECAST DETAILS (First 6 months)
+--------------------------------------------------------------------------------
+      Date  Year  Month Month_Name  Forecast_Passengers  Lower_95_CI  Upper_95_CI  Uncertainty_Range  Uncertainty_Pct  Growth_vs_PriorMonth  Growth_vs_YearAgo
+1961-01-01  1961      1    January                451.0        420.0        484.0               65.0             14.3                   NaN                NaN
+1961-02-01  1961      2   February                426.0        392.0        462.0               70.0             16.5             -5.543237                NaN
+1961-03-01  1961      3      March                479.0        437.0        525.0               88.0             18.4             12.441315                NaN
+1961-04-01  1961      4      April                493.0        446.0        545.0               99.0             20.1              2.922756                NaN
+1961-05-01  1961      5        May                510.0        457.0        568.0              111.0             21.7              3.448276                NaN
+1961-06-01  1961      6       June                584.0        520.0        655.0              135.0             23.2             14.509804                NaN
+
+6. RECOMMENDATIONS FOR PLANNING
+--------------------------------------------------------------------------------
+1. Plan for 16.6% growth over next 2 years
+2. Expect seasonal peaks of 739 passengers
+3. Maintain capacity for at least 925 passengers (upper confidence bound)
+4. Monitor actual vs forecast monthly for model recalibration
+5. Consider external factors (economy, events) that may affect travel
+
+7. MODEL PERFORMANCE
+--------------------------------------------------------------------------------
+• Model: SARIMA(0,1,1)(0,1,1,12)
+• AIC: -435.4
+• Training period: 1949-01-01 to 1960-12-01
+• Historical accuracy (test set): 2.89% MAPE
+
+8. FILES GENERATED
+--------------------------------------------------------------------------------
+• data/future_forecasts.csv - Detailed monthly forecasts
+• data/forecast_summary.csv - Summary statistics
+• reports/images/10_forecast_analysis.png - Comprehensive visualization
+• reports/images/11_forecast_growth.png - Growth analysis
+
+9. LIMITATIONS AND ASSUMPTIONS
+--------------------------------------------------------------------------------
+• Assumes historical patterns continue
+• Does not account for external shocks or events
+• Uncertainty increases with forecast horizon
+• Based on data up to 1960-12-01
+
+================================================================================
+END OF FORECAST REPORT
+================================================================================
