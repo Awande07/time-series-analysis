@@ -6,59 +6,39 @@
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.6.1-red)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
 
-## ��� Project Overview
+## ��� Project Overview
 
-A comprehensive time series analysis and forecasting project using classical time series methods on airline passenger data (1949-1960). This project demonstrates complete time series workflow from exploration to forecasting using SARIMA models.
+A comprehensive time series analysis and forecasting project using classical time series methods on airline passenger data (1949-1960).
 
-**Dataset**: Airline Passengers (International Airline Passengers, 1949-1960)
-**Time Period**: 12 years (144 monthly observations)
-**Forecast Horizon**: 24 months (1961-1962)
-**Best Model**: SARIMA(0,1,1)(0,1,1,12) - "Airline Model"
+**Dataset**: Airline Passengers (International Airline Passengers, 1949-1960)  
+**Time Period**: 12 years (144 monthly observations)  
+**Forecast Horizon**: 24 months (1961-1962)  
+**Best Model**: SARIMA(0,1,1)(0,1,1,12) - "Airline Model"  
 **Model Accuracy**: 0.48% MAPE on test set
 
-## ��� Business Problem
-
-Accurate forecasting of airline passenger demand is crucial for:
-- Capacity planning and resource allocation
-- Revenue management and pricing strategies
-- Operational efficiency and staffing
-- Strategic planning and investment decisions
-
-## ��� Project Structure
+## ��� Project Structure
 time-series-analysis/
 ├── data/ # Data files
 │ ├── airline_passengers.csv # Original dataset
 │ ├── full_processed_data.csv # Fully processed data
 │ ├── train_data.csv # Training data (80%)
 │ ├── test_data.csv # Testing data (20%)
-│ ├── decomposition_results.csv # Trend/seasonal/residual components
+│ ├── decomposition_results.csv # Trend/seasonal/residual
 │ ├── seasonal_pattern.csv # Monthly seasonal effects
 │ ├── model_comparison.csv # Model performance comparison
 │ ├── best_model_forecast.csv # Test set forecasts
 │ ├── best_model_summary.txt # Model statistics
-│ ├── future_forecasts.csv # 24-month future predictions
+│ ├── future_forecasts.csv # 24-month predictions
 │ └── forecast_summary.csv # Forecast statistics
-├── notebooks/ # Analysis scripts (run in order)
-│ ├── 01_exploration.py # Data exploration & understanding
-│ ├── 02_preprocessing.py # Data preprocessing & transformations
+├── notebooks/ # Analysis scripts
+│ ├── 01_exploration.py # Data exploration
+│ ├── 02_preprocessing.py # Data preprocessing
 │ ├── 03_decomposition.py # Time series decomposition
 │ ├── 04_model_selection.py # ARIMA/SARIMA model selection
-│ ├── 05_forecasting.py # Future predictions generation
-│ └── 06_executive_summary.py # Executive summary & dashboard
+│ ├── 05_forecasting.py # Future predictions
+│ └── 06_executive_summary.py # Executive summary
 ├── reports/ # Analysis reports
 │ ├── images/ # Visualizations (12 images)
-│ │ ├── 01_data_exploration.png # Initial data exploration
-│ │ ├── 02_seasonality_analysis.png # Seasonal patterns
-│ │ ├── 03_transformations.png # Time series transformations
-│ │ ├── 04_acf_pacf.png # Autocorrelation analysis
-│ │ ├── 05_train_test_split.png # Train/test split
-│ │ ├── 06_decomposition.png # Time series decomposition
-│ │ ├── 07_multiplicative_decomposition.png # Multiplicative model
-│ │ ├── 08_model_performance.png # Model performance
-│ │ ├── 09_residuals_analysis.png # Residuals analysis
-│ │ ├── 10_forecast_analysis.png # Forecast analysis
-│ │ ├── 11_forecast_growth.png # Forecast growth
-│ │ └── 12_executive_dashboard.png # Executive dashboard
 │ ├── data_exploration_report.txt # Initial data analysis
 │ ├── preprocessing_report.txt # Data preparation summary
 │ ├── decomposition_report.txt # Time series decomposition
@@ -66,80 +46,211 @@ time-series-analysis/
 │ ├── forecasting_report.txt # Future predictions
 │ └── executive_summary_report.txt # Complete executive summary
 ├── requirements.txt # Python dependencies
-├── download_data.py # Data download script
 ├── LICENSE # MIT License
 └── README.md # This file
 
-## ��� Methodology
+## ��� Quick Start
 
-### 1. **Data Exploration & Preprocessing**
-- Loaded 144 monthly observations (1949-1960)
-- Checked for missing values and outliers
-- Applied transformations: Log, Square Root, Differencing
-- Performed stationarity testing (ADF test)
-- Created chronological train/test split (80%/20%)
-
-### 2. **Time Series Decomposition**
-- Applied both additive and multiplicative decomposition
-- Identified clear upward trend and strong 12-month seasonality
-- Multiplicative model preferred (335,541x better variance ratio)
-- Peak: July (+63.83 passengers), Trough: November (-53.59 passengers)
-
-### 3. **Model Selection & Evaluation**
-- Tested multiple ARIMA/SARIMA models
-- Selected SARIMA(0,1,1)(0,1,1,12) - "Airline Model"
-- Achieved 0.48% MAPE on test set
-- Model diagnostics: Stationary residuals, normally distributed errors
-
-### 4. **Forecasting & Analysis**
-- Generated 24-month forecasts (1961-1962)
-- Calculated 95% confidence intervals
-- Analyzed forecast uncertainty and growth patterns
-- Created actionable business insights
-
-## ��� Key Findings
-
-### Time Series Characteristics:
-- **Clear Upward Trend**: Steady growth throughout 12-year period
-- **Strong Seasonality**: 12-month cycle with summer peaks, winter troughs
-- **Multiplicative Pattern**: Seasonality proportional to trend level
-- **Non-Stationary**: Required first and seasonal differencing
-
-### Forecasting Results:
-- **Average Forecast**: 547,000 passengers/month (1961-1962)
-- **Peak Forecast**: 739,000 passengers (July 1962)
-- **Trough Forecast**: 426,000 passengers (February 1961)
-- **Total Growth**: 16.6% over 2 years
-- **Monthly Growth Rate**: 0.6%
-- **Uncertainty**: ±16.8% (95% confidence interval)
-
-### Model Performance:
-- **Best Model**: SARIMA(0,1,1)(0,1,1,12)
-- **Test MAPE**: 0.48% (Excellent accuracy)
-- **AIC Score**: -323.7 (Best among tested models)
-- **Residuals**: Stationary with mean close to zero
-
-## ��� Visualizations
-
-![Executive Dashboard](reports/images/12_executive_dashboard.png)
-*Executive Dashboard - Complete Analysis Summary*
-
-![Forecast Analysis](reports/images/10_forecast_analysis.png)
-*24-Month Forecast with Confidence Intervals*
-
-![Time Series Decomposition](reports/images/06_decomposition.png)
-*Trend, Seasonal, and Residual Components*
-
-![Model Performance](reports/images/08_model_performance.png)
-*Actual vs Forecast Comparison*
-
-## ���️ Technical Implementation
-
-### Dependencies
 ```bash
-pandas==2.3.1
-numpy==1.26.4
-matplotlib==3.8.2
-seaborn==0.12.2
-statsmodels==0.14.0
-scikit-learn==1.6.1
+# Clone repository
+git clone https://github.com/Awande07/time-series-analysis.git
+cd time-series-analysis
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run analysis (in order)
+python notebooks/01_exploration.py
+python notebooks/02_preprocessing.py
+python notebooks/03_decomposition.py
+python notebooks/04_model_selection.py
+python notebooks/05_forecasting.py
+python notebooks/06_executive_summary.py
+Key Results
+Model Performance
+
+    Best Model: SARIMA(0,1,1)(0,1,1,12)
+
+    Test Accuracy: 0.48% MAPE (Mean Absolute Percentage Error)
+
+    AIC Score: -323.7
+
+    Residuals: Stationary with mean close to zero
+
+Forecast Results (1961-1962)
+
+    Average Forecast: 547,000 passengers/month
+
+    Peak Forecast: 739,000 passengers (July 1962)
+
+    Trough Forecast: 426,000 passengers (February 1961)
+
+    Total Growth: 16.6% over 2 years
+
+    Monthly Growth Rate: 0.6%
+
+    Uncertainty: ±16.8% (95% confidence interval)
+
+Seasonal Insights
+
+    Peak Month: July (+63.83 passenger effect)
+
+    Trough Month: November (-53.59 passenger effect)
+
+    Seasonal Amplitude: 117 passengers
+
+    Pattern: Strong 12-month cycle with summer peaks
+
+��� Methodology
+
+    Data Exploration & Preprocessing
+
+        Loaded and explored 144 monthly observations
+
+        Applied transformations (log, differencing)
+
+        Tested for stationarity (ADF test)
+
+        Created train/test split (80%/20%)
+
+    Time Series Decomposition
+
+        Applied additive and multiplicative decomposition
+
+        Identified trend, seasonal, and residual components
+
+        Multiplicative model preferred (335,541x better variance ratio)
+
+    Model Selection
+
+        Tested multiple ARIMA/SARIMA models
+
+        Selected based on AIC/BIC criteria
+
+        Validated with residual diagnostics
+
+        Achieved 0.48% MAPE on test set
+
+    Forecasting
+
+        Generated 24-month forecasts
+
+        Calculated confidence intervals
+
+        Analyzed uncertainty and growth patterns
+
+        Created business-ready insights
+
+��� Visualizations
+
+The project includes 12 comprehensive visualizations:
+
+    01_data_exploration.png - Initial data exploration
+
+    02_seasonality_analysis.png - Seasonal patterns
+
+    03_transformations.png - Time series transformations
+
+    04_acf_pacf.png - Autocorrelation analysis
+
+    05_train_test_split.png - Train/test split
+
+    06_decomposition.png - Time series decomposition
+
+    07_multiplicative_decomposition.png - Multiplicative model
+
+    08_model_performance.png - Model performance
+
+    09_residuals_analysis.png - Residuals analysis
+
+    10_forecast_analysis.png - Forecast analysis
+
+    11_forecast_growth.png - Forecast growth
+
+    12_executive_dashboard.png - Executive dashboard
+
+���️ Technical Stack
+
+    Python 3.9
+
+    pandas - Data manipulation
+
+    numpy - Numerical computations
+
+    matplotlib & seaborn - Visualization
+
+    statsmodels - Time series analysis
+
+    scikit-learn - Model evaluation metrics
+
+��� Files Generated
+Data Files (8 files)
+
+    Original and processed datasets
+
+    Decomposition results
+
+    Model comparisons
+
+    Future forecasts
+
+Reports (6 files)
+
+    Detailed analysis reports
+
+    Executive summary
+
+    Business recommendations
+
+Visualizations (12 images)
+
+    Comprehensive charts and dashboards
+
+    Model diagnostics
+
+    Forecast visualizations
+
+��� Business Applications
+
+    Capacity Planning: Plan for 547K avg passengers with 739K summer peaks
+
+    Resource Allocation: Increase resources by 16.6% over 2 years
+
+    Risk Management: Account for ±16.8% forecast uncertainty
+
+    Strategic Planning: Support investment decisions with data-driven forecasts
+
+��� Contributing
+
+Contributions are welcome! Please follow these steps:
+
+    Fork the repository
+
+    Create a feature branch (git checkout -b feature/improvement)
+
+    Commit changes (git commit -am 'Add improvement')
+
+    Push to branch (git push origin feature/improvement)
+
+    Create Pull Request
+
+��� License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+��� Author
+
+Awande Gcabashe
+
+    GitHub: Awande07
+
+    Project: Time Series Analysis & Forecasting
+
+��� Acknowledgments
+
+    Dataset: International Airline Passengers (Box & Jenkins, 1976)
+
+    Methodology: Classical time series analysis techniques
+
+    Tools: Python, pandas, statsmodels, matplotlib
+
+    Inspiration: Real-world business forecasting challenges
